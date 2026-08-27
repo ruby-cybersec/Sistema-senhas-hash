@@ -1,4 +1,4 @@
-# 🔒 Sistema de Senhas com Hash — Trabalho Acadêmico de Segurança da Informação
+# 🔒 Sistema de senhas com hash — Trabalho acadêmico de segurança da informação
 
 Sistema em Python com banco de dados SQLite que demonstra o armazenamento seguro de senhas usando hash criptográfico.
 
@@ -23,10 +23,10 @@ O arquivo `usuarios.db` (banco de dados) é criado automaticamente na mesma past
 
 ## 📁 Estrutura do projeto
 
-```
+```text
 projeto/
-├── sistema_senhas.py   # Código principal
-├── usuarios.db         # Banco de dados (criado automaticamente)
+├── sistema_senhas.py    # Código principal
+├── usuarios.db          # Banco de dados (criado automaticamente)
 └── README.md
 ```
 
@@ -36,20 +36,20 @@ projeto/
 
 A tabela `usuarios` é criada automaticamente com a seguinte estrutura:
 
-| Coluna       | Tipo | Descrição                          |
-|--------------|------|------------------------------------|
-| `email`      | TEXT | Chave primária — único por usuário |
-| `hash_senha` | TEXT | Hash SHA-256 da senha (64 chars)   |
+| Coluna | Tipo | Descrição |
+|---|---|---|
+| `email` | TEXT | Chave primária — único por usuário |
+| `hash_senha` | TEXT | Hash SHA-256 da senha (64 caracteres) |
 
 > A senha em texto puro **nunca é salva** no banco. Apenas o hash.
 
 ---
 
-## 🔐 Como o Hash funciona
+## 🔐 Como o hash funciona
 
-O hash é uma função matemática **de mão única**: transforma a senha num código fixo de 64 caracteres, e é impossível fazer o caminho inverso.
+O hash é uma função matemática **de mão única**: transforma a senha em um código fixo de 64 caracteres, e é impossível fazer o caminho inverso.
 
-```
+```text
 Senha original:  "Abc@1234"
         ↓  SHA-256
 Hash gerado:     "b9776d7ddf459c9ad5b0e1d6ac61e27befb5e99fd62446677600d7cacef544d0"
@@ -64,9 +64,9 @@ A mesma senha **sempre gera o mesmo hash**, o que permite a comparação na vali
 ### 1. Imports
 
 ```python
-import hashlib   # Gera o hash SHA-256 da senha
-import sqlite3   # Conecta e manipula o banco de dados SQLite
-import re        # Valida e-mail e requisitos da senha com regex
+import hashlib    # Gera o hash SHA-256 da senha
+import sqlite3    # Conecta e manipula o banco de dados SQLite
+import re         # Valida e-mail e requisitos da senha com regex
 ```
 
 ---
@@ -116,12 +116,12 @@ def gerar_hash(senha):
 
 Verifica os requisitos usando `re.search()`, que procura um padrão dentro da string:
 
-| Verificação       | Regex          | Significado                         |
-|-------------------|----------------|-------------------------------------|
-| Letra maiúscula   | `[A-Z]`        | Qualquer letra de A a Z maiúscula   |
-| Letra minúscula   | `[a-z]`        | Qualquer letra de a a z minúscula   |
-| Número            | `[0-9]`        | Qualquer dígito                     |
-| Caractere especial| `[^A-Za-z0-9]` | Qualquer coisa que NÃO seja letra/número |
+| Verificação | Regex | Significado |
+|---|---|---|
+| Letra maiúscula | `[A-Z]` | Qualquer letra de A a Z maiúscula |
+| Letra minúscula | `[a-z]` | Qualquer letra de a a z minúscula |
+| Número | `[0-9]` | Qualquer dígito |
+| Caractere especial | `[^A-Za-z0-9]` | Qualquer caractere que não seja letra ou número |
 
 Retorna uma tupla `(True/False, mensagem_de_erro)`.
 
@@ -192,26 +192,4 @@ while True:
     elif opcao == "2":
         validar_senha(conexao)
     elif opcao == "3":
-        pesquisar_hash(conexao)
-    elif opcao == "4":
-        conexao.close()
-        break
-```
-
-O `while True` mantém o programa rodando até o usuário escolher a opção **4 (Sair)**, onde a conexão com o banco é fechada e o `break` encerra o loop.
-
----
-
-## ✅ Requisitos do trabalho atendidos
-
-| Requisito                                      | Status |
-|------------------------------------------------|--------|
-| Menu com 4 opções                              | ✅     |
-| Cadastro com e-mail e senha                    | ✅     |
-| Senha com maiúscula, minúscula, número e especial | ✅  |
-| Hash da senha antes de salvar no banco         | ✅     |
-| E-mail como chave primária no banco            | ✅     |
-| Banco SQLite                                   | ✅     |
-| Validação com 3 resultados possíveis           | ✅     |
-| Pesquisa do hash pelo e-mail                   | ✅     |
-| Senha nunca salva em texto puro                | ✅     |
+        pesquis
